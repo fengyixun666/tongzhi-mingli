@@ -1,5 +1,5 @@
 const scope=new URL(self.registration.scope), prefix='tz-shell-'+scope.pathname+'|'
-const key=prefix+'2b1987676a6049f', paths=["/","/index.html","/app.webmanifest","/icon-192.png","/icon-512.png","/compass.svg","/serif.woff2","/shanshui.webp","/yi.webp","/assets/index-ZWw4-5cw.js","/assets/index-uRUyAMRR.css"].map(path=>new URL(path.slice(1),scope).pathname)
+const key=prefix+'b52e290481b8c61', paths=["/","/index.html","/app.webmanifest","/icon-192.png","/icon-512.png","/compass.svg","/serif.woff2","/shanshui.webp","/yi.webp","/assets/index-CRsqAzwa.js","/assets/index-D7s-l8RP.css","/assets/friend-wire-Cyh3vuAD.js"].map(path=>new URL(path.slice(1),scope).pathname)
 self.addEventListener('install',event=>event.waitUntil(caches.open(key).then(c=>c.addAll(paths)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(all=>Promise.all(all.filter(s=>(s.startsWith(prefix)||(scope.pathname==='/'&&/^tz-shell-[0-9a-f]{15}$/.test(s)))&&s!==key).map(s=>caches.delete(s)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',event=>{
