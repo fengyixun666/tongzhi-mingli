@@ -1,0 +1,1 @@
+{"name":"通智命理","short_name":"通智命理","lang":"zh-CN","background_color":"#0b1619","theme_color":"#0b1619","start_url":"./","display":"standalone","icons":[{"src":"./icon-192.png","type":"image/png","sizes":"192x192"},{"src":"./icon-512.png","type":"image/png","sizes":"512x512"}],"shortcuts":[{"name":"AI 问命","url":"./?ask=1","icons":[{"src":"./icon-192.png","sizes":"192x192"}]}]}
