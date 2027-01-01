@@ -9,10 +9,59 @@
     <link rel="icon" href="./compass.svg" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <link rel="manifest" href="./app.webmanifest" />
-    <script type="module" crossorigin src="./assets/index-B3l1dNvl.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DlcoF-L0.css">
+    <link rel="modulepreload" crossorigin href="./assets/index-B3l1dNvl.js">
+    <link rel="preload" as="style" crossorigin href="./assets/index-DlcoF-L0.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+  <section id="tz-startup" aria-live="polite">
+    <style>
+      #tz-startup{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f8f6ee;color:#193a37;text-align:center;padding:24px;font-family:system-ui,sans-serif}
+      #tz-startup h1{font:600 26px/1.5 'Songti SC','STSong',serif;letter-spacing:.16em;margin:0}
+      #tz-startup p{font-size:15px;line-height:1.8;margin:14px 0;max-width:21em}
+      #tz-startup button{color:white;background:#235e55;border:0;border-radius:12px;font-size:16px;padding:12px 24px;cursor:pointer}
+      #tz-startup button[hidden]{display:none}
+      @media(prefers-color-scheme:dark){#tz-startup{background:#0b1619;color:#f4e8cb}#tz-startup button{color:#102626;background:#dfc187}}
+    </style>
+    <h1>通智命理</h1>
+    <p>正在载入排盘工具…</p>
+    <button type="button" hidden>重新加载</button>
+    <noscript>请开启浏览器的 JavaScript 后刷新页面。</noscript>
+  </section>
+</div>
+<script>
+  (function(){
+    function notice(text){
+      var start=document.getElementById('tz-startup')
+      if(!start)return
+      start.querySelector('p').textContent=text
+      var button=start.querySelector('button')
+      button.hidden=false
+      button.onclick=function(){ location.reload() }
+    }
+    var slow=setTimeout(function(){notice('网页下载较慢，可以继续等待，或检查网络后重新加载。')},8000)
+    function fail(event){
+      var el=event.target
+      if(el.tagName!=='SCRIPT' && el.rel!=='stylesheet' && !event.error)return
+      clearTimeout(slow)
+      notice('网页加载失败，请检查网络后重新加载。')
+    }
+    window.addEventListener('error',fail,true)
+    var css=document.createElement('link')
+    css.rel='stylesheet'
+    css.crossOrigin='anonymous'
+    css.href='./assets/index-DlcoF-L0.css'
+    css.onload=function(){
+      var app=document.createElement('script')
+      app.type='module'
+      app.crossOrigin='anonymous'
+      app.src='./assets/index-B3l1dNvl.js'
+      app.onload=function(){ window.removeEventListener('error',fail,true) }
+      document.head.appendChild(app)
+    }
+    document.head.appendChild(css)
+  })()
+</script>
+
   </body>
 </html>
